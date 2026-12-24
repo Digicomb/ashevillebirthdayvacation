@@ -182,7 +182,7 @@ footer{padding:26px 0 46px;color:var(--mute);font-size:14px;border-top:1px solid
 <section class="wrap" id="watch" style="padding-top:0">
  <h2>What to watch for</h2>
  <div class="cards">
-  <div class="card"><h3>I-26 or I-40? Decide at lunch</h3><p>From Tennessee exit 447 to North Carolina exit 7, about 12 miles, I-40 runs one lane each way at 35 mph. I-81 and I-26 go around it, adding about 48 miles and 30 to 35 minutes compared with a clear run.</p><ul><li>Saturday: plan on I-26. Check <a href="https://drivenc.gov/">DriveNC</a> and <a href="https://smartway.tn.gov/">SmartWay</a> at lunch. The routes split at I-40 exit 421, about 20 miles later.</li><li>If I-26 has trouble and the gorge is clear, stay on I-40.</li><li>Wednesday: if the gorge is closed or backed up 30 minutes or more, take I-26 west to I-81 south instead.</li><li>Ignore GPS shortcuts onto mountain back roads.</li></ul></div>
+  <div class="card"><h3>I-26 or I-40? Decide at lunch</h3><p>From Tennessee exit 447 to North Carolina exit 7, about 12 miles, I-40 runs one lane each way at 35 mph. I-81 and I-26 go around it, adding about 48 miles and 30 to 35 minutes compared with a clear run.</p><ul><li>Saturday: plan on I-26, and check in at lunch. The route advice at the top then compares both roads. They split at I-40 exit 421, about 20 miles later.</li><li>If I-26 has trouble and the gorge is clear, stay on I-40.</li><li>Wednesday: if the gorge is closed or backed up 30 minutes or more, take I-26 west to I-81 south instead.</li><li>Ignore GPS shortcuts onto mountain back roads.</li></ul></div>
   <div class="card"><h3>Best times to drive</h3><p>AAA and INRIX expect the heaviest traffic from 11 AM to 8 PM Saturday and noon to 8 PM Wednesday. NCDOT says gorge delays are worst on Friday to Sunday afternoons and holiday weekends. To use the gorge on Saturday, leave Louisville by about 5:30 AM to reach it before 11.</p></div>
   <div class="card"><h3>Road status</h3><ul><li>Kentucky: <a href="https://goky.ky.gov/">GoKY</a></li><li>Tennessee: <a href="https://smartway.tn.gov/">TDOT SmartWay</a>. Tennessee has paused construction lane closures through January 3, apart from long-term ones.</li><li>North Carolina: <a href="https://drivenc.gov/">DriveNC</a></li></ul></div>
   <div class="card"><h3>Sun glare</h3><p>Saturday, the low sun is nearly ahead on I-64 from 9:00 to about 9:40 AM, then moderate until late morning. Wednesday, it's low ahead on I-64 from about 4:00 PM until home. Bring sunglasses and clean the inside of the windshield.</p></div>
@@ -191,7 +191,7 @@ footer{padding:26px 0 46px;color:var(--mute);font-size:14px;border-top:1px solid
  </div>
 </section>
 
-<footer><div class="wrap">Planned December 23, 2026. Forecasts: National Weather Service. Live traffic: TomTom and TDOT. Route: OpenStreetMap data via OSRM, adjusted for normal traffic. Gorge conditions: NCDOT reports through summer 2026, the latest found. Map: AWS Terrain Tiles, Natural Earth and US Census outlines; poster art made for this trip.</div></footer>
+<footer><div class="wrap">Planned December 23, 2026. Forecasts: National Weather Service. Live traffic: TomTom, DriveNC and TDOT. Route: OpenStreetMap data via OSRM, adjusted for normal traffic. Gorge conditions: NCDOT reports through summer 2026, the latest found. Map: AWS Terrain Tiles, Natural Earth and US Census outlines; poster art made for this trip.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="data.js"></script>
@@ -211,7 +211,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /* timelines */
 const tl=a=>a.map(r=>`<li class="${r[3]?'hot':''}"><time>${r[0]}</time><div><strong>${r[1]}</strong><p>${r[2]}</p></div></li>`).join('');
 $('tl-go').innerHTML=tl([['9:00 AM','Leave Louisville','Full tank. I-265 to I-64 east. Low sun ahead for the first 40 minutes.'],['10:10 AM','Lexington','Join I-75 south.'],['10:45 AM','Berea, KY: coffee (15 min)','Exit 76.'],['12:15 PM','Jellico Mountain, Tennessee line','Long grades and curves on I-75.'],['1:25 PM','Strawberry Plains, TN: lunch and gas (45 min)','I-40 exit 398, just past Knoxville. Check both routes here.'],['2:30 PM','I-40 exit 421: take I-81 north','This goes around the one-lane gorge.',1],['3:25 PM','Kingsport, TN','I-81 exit 57: take I-26 east.'],['4:10 PM','Sams Gap, North Carolina line','Steep mountain grades on both sides, with long views.'],['4:40 PM','Asheville','Sunset is about 5:25 PM.']]);
-$('tl-home').innerHTML=tl([['9:30 AM','Leave Asheville','I-40 west. Check DriveNC first.'],['10:25 AM','Pigeon River Gorge','One lane each way at 35 mph for about 12 miles. Clear by about 10:45.',1],['11:30 AM','Strawberry Plains, TN: lunch and gas (45 min)','I-40 exit 398.'],['1:25 PM','Jellico Mountain, Kentucky line','Long grades and curves on I-75.'],['2:40 PM','Berea, KY: coffee (15 min)','Exit 76.'],['3:30 PM','Lexington','I-64 west, into the low sun after about 4:00.'],['4:40 PM','Home','Sunset is about 5:30 PM.']]);
+$('tl-home').innerHTML=tl([['9:30 AM','Leave Asheville','Check in first for route advice. I-40 west.'],['10:25 AM','Pigeon River Gorge','One lane each way at 35 mph for about 12 miles. Clear by about 10:45.',1],['11:30 AM','Strawberry Plains, TN: lunch and gas (45 min)','I-40 exit 398.'],['1:25 PM','Jellico Mountain, Kentucky line','Long grades and curves on I-75.'],['2:40 PM','Berea, KY: coffee (15 min)','Exit 76.'],['3:30 PM','Lexington','I-64 west, into the low sun after about 4:00.'],['4:40 PM','Home','Sunset is about 5:30 PM.']]);
 /* Asheville days */
 const L1=(u,t)=>`<a href="${u}">${t}</a>`;
 const DAYS=[
@@ -258,7 +258,7 @@ const stops=[
  {n:'Berea, KY, exit 76',ll:ptAt(G26,109),k:'',s:'1',t:'Sat ≈10:45 AM · Wed ≈2:40 PM',d:'Coffee, 15 minutes.'},
  {n:'Strawberry Plains, TN, exit 398',ll:ptAt(G26,255),k:'',s:'2',t:'Sat ≈1:25 PM · Wed ≈11:30 AM',d:'Lunch and gas, 45 minutes. On Saturday, check both routes here.'},
  {n:'Sams Gap, I-26',ll:ptAt(G26,376),k:'',s:'3',t:'Sat ≈4:10 PM',d:'Tennessee–North Carolina line. Steep grades.'},
- {n:'Pigeon River Gorge, I-40',ll:ll(T.gorge[T.gorge.length>>1]),k:'w',s:'!',t:'Wed ≈10:25 AM',d:'One lane each way, 35 mph, about 12 miles. Skipped on Saturday. Check DriveNC first.'},
+ {n:'Pigeon River Gorge, I-40',ll:ll(T.gorge[T.gorge.length>>1]),k:'w',s:'!',t:'Wed ≈10:25 AM',d:'One lane each way, 35 mph, about 12 miles. Skipped on Saturday. Check in first for route advice.'},
  {n:'Asheville',ll:ll(AVL),k:'e',s:'★',t:'Arrive Sat ≈4:40 PM · leave Wed 9:30 AM',d:'Four nights. Happy birthday!'}];
 const spots=[['Biltmore House',35.5406,-82.5525,'Timed reservations. Christmas display through January 10.'],['Omni Grove Park Inn',35.6206,-82.5421,'Gingerbread houses. Non-guests: Sunday after 6 PM, Monday and Tuesday.'],['NC Arboretum',35.4976,-82.6090,'Winter Lights, 6–10 PM nightly through January 3.'],['River Arts District',35.5860,-82.5675,'Studios and galleries; check which are open. Breweries: New Belgium and Wedge.','left'],['Folk Art Center',35.5925,-82.4810,'Mountain crafts on the Blue Ridge Parkway. Check winter hours.'],['South Slope',35.5886,-82.5530,'Breweries: Wicked Weed, Burial and Green Man, within a short walk of each other.'],['Highland Brewing',35.5705,-82.5012,'Large taproom east of town. Call for hours.'],['Sierra Nevada, Mills River',35.4306,-82.5534,'Destination brewery and restaurant. Vintage Santas through January 3.']];
 const S={poster:{state:{color:'#172d4f',weight:1.4,opacity:.55,dashArray:'8 5'},I:{color:'#172d4f',weight:1.3,opacity:.32},F:null,river:{color:'#fff3d2',weight:1.6,opacity:.75},lake:{color:'#fff3d2',weight:1,fillColor:'#dcebe4',fillOpacity:.9},casing:{color:'#fff3d2',weight:9,opacity:.95},route:{color:'#c8402a',weight:5},gorge:{color:'#e9a93c',weight:19,opacity:.85},home:{color:'#172d4f',weight:4,dashArray:'9 6'}},
@@ -368,22 +368,35 @@ async function ttReports(st){const fields='{incidents{type,geometry{type,coordin
  const r=await fetch(`https://api.tomtom.com/traffic/services/5/incidentDetails?key=${encodeURIComponent(window.TT_KEY)}&bbox=-83.2,35.5,-82.4,36.55&fields=${encodeURIComponent(fields)}&language=en-US&timeValidityFilter=present`);if(!r.ok)throw Error(r.status);
  return((await r.json()).incidents||[]).map(f=>{const a=f.properties,g=f.geometry.coordinates,c=f.geometry.type==='Point'?g:g[g.length>>1],k={1:['Crash',3],5:['Ice',3],8:['Road closed',4],11:['Flooding',3],14:['Broken-down vehicle',1]}[a.iconCategory]||(a.iconCategory===6&&a.magnitudeOfDelay>=2?['Heavy traffic',2]:null);
   if(!k||!(a.roadNumbers||[]).some(n=>{const m=/^I-?\s?(40|26|81)\b\s*([NSEW]?)/.exec(n);return m&&(!m[2]||DIR[st.home?'home':'go'][m[1]]===m[2])}))return null;const p=place(st,c);return p&&{...p,what:k[0],sev:k[1],delay:a.delay?Math.round(a.delay/60):0,road:'',t:a.startTime?+new Date(a.startTime):0}}).filter(Boolean)}
+// DriveNC: crashes, closures, message signs and winter road conditions, fetched by the database so its key stays private
+const LET={Northbound:'N',Southbound:'S',Eastbound:'E',Westbound:'W'};
+async function ncReports(st){let j;for(let i=0;i<7;i++){const r=await rpc('avb_roads',{});if(r.status===404)return{on:false};if(!r.ok)throw Error(r.status);j=await r.json();if(!j.on||!j.pending)break;await new Promise(z=>setTimeout(z,1500))}
+ if(!j.on)return{on:false};
+ const now=Date.now(),old=f=>!j[f]?.at||now-new Date(j[f].at)>9e5,rowsOf=f=>old(f)?[]:j[f].rows||[];if(old('events'))throw Error('old');
+ const spot=x=>{if(x.lat==null||x.lon==null)return null;const p=place(st,[+x.lon,+x.lat]);if(!p)return null;const rd=String(x.road||''),m=/^I-?\s?(\d+)/.exec(rd),n=m?m[1]:/^US-?\s?(19|23)\b/.test(rd)?'26':'';
+  if(!DIR.go[n]||n==='40'&&p.id==='i26'&&p.mi>SPLIT||LET[x.dir]&&LET[x.dir]!==DIR[st.home?'home':'go'][n])return null;return{...p,road:'I-'+n}};
+ const reps=rowsOf('events').map(x=>{if(x.start&&x.start*1e3>now||x.end&&x.end*1e3<now)return null;const p=spot(x);if(!p)return null;const ramp=/\bramp\b/i.test(x.text||''),crash=x.type==='accidentsAndIncidents';
+  const k=x.full&&!ramp&&!x.repeat?['Road closed',4]:x.full&&!ramp?['Scheduled closure',2]:crash?[/crash|collision/i.test((x.sub||'')+(x.text||''))?'Crash':'Incident',3]:now-(x.start||0)*1e3>2592e6||ramp?null:['Road work',1];
+  return k&&{...p,what:k[0],sev:k[1],text:String(x.text||'').trim(),nc:1,t:x.updated?x.updated*1e3:0}}).filter(Boolean);
+ const signs=rowsOf('signs').map(x=>{const p=spot(x);if(!p||x.updated&&now-x.updated*1e3>864e5)return null;const m=(Array.isArray(x.msgs)?x.msgs:[x.msgs]).filter(Boolean).map(q=>String(q).replace(/<[^>]*>|\[[^\]]*\]|\s+/g,' ').replace(/ +/g,' ').trim()).filter(q=>/CRASH|INCIDENT|CLOS|DELAY|LANE|SLOW|STOP|CONGEST|BACK ?UP|DETOUR|ICE|ICY|SNOW|FOG|ALT|\bMIN\b|\bMI(LES?)?\b/i.test(q)&&!/NO_MESSAGE/.test(q));return m.length?{...p,text:[...new Set(m)].join(' / ')}:null}).filter(Boolean).sort((a,b)=>st.home?b.mi-a.mi:a.mi-b.mi).slice(0,3);
+ const winter=rowsOf('winter').map(x=>({c:x.county,s:x.interstates||x.overall||''})).filter(x=>x.s&&!/no report|^clear|^dry|normal/i.test(x.s)&&(x.c==='Buncombe'||st.ids.includes(x.c==='Haywood'?'i40':'i26')));
+ return{on:true,reps,signs,winter,at:j.events.at}}
 // advice: keep the planned road unless the other one is clearly the better choice
-function advise(st,res,reps){const plan=st.home?'i40':'i26',m=x=>dur(x*6e4),by=Object.fromEntries(res.map(r=>[r.id,r])),closed=id=>by[id]?by[id].blocked:reps.some(r=>r.id===id&&r.sev===4&&r.mi>SPLIT),busy=id=>reps.some(r=>r.id===id&&r.sev>1&&r.mi>SPLIT); // a drive time that gets through outranks a closure report, which may be a ramp or the other direction
- if(st.ids.length===1){const r=by[st.ids[0]],bad=!r&&reps.some(x=>x.sev===4);
-  if(r?.blocked||bad)return{h:'Possible closure ahead',p:'Have a passenger check the state road map below before going further.',bad:1};
+function advise(st,res,reps,risk){const plan=st.home?'i40':'i26',m=x=>dur(x*6e4),by=Object.fromEntries(res.map(r=>[r.id,r])),closed=id=>reps.some(r=>r.nc&&r.id===id&&r.sev===4&&r.mi>SPLIT)||(by[id]?by[id].blocked:reps.some(r=>r.id===id&&r.sev===4&&r.mi>SPLIT)),busy=id=>reps.some(r=>r.id===id&&r.sev>1&&r.mi>SPLIT); // a DriveNC closure counts; for other feeds a drive time that gets through outranks a closure report, which may be a ramp or the other direction
+ if(st.ids.length===1){const r=by[st.ids[0]],bad=reps.some(x=>x.sev===4&&(x.nc||!r));
+  if(r?.blocked||bad)return{h:'Possible closure ahead',p:'Don\u2019t rely on this road until a passenger confirms it\u2019s open.',bad:1};
   if(!r)return{h:'Keep going as planned',p:reps.length?'See the reports ahead.':'Live drive times aren\u2019t available right now.'};
-  return r.delay>=10?{h:`About ${m(r.delay)} of delay ahead`,p:'Stay on this road unless the state road map shows a closure.'}:{h:'Clear ahead',p:'No big delays on the way right now.'}}
+  return r.delay>=10?{h:`About ${m(r.delay)} of delay ahead`,p:'Stay on this road. It\u2019s still the way to go.'}:{h:'Clear ahead',p:'No big delays on the way right now.'}}
  const a=by[plan],o=by[plan==='i26'?'i40':'i26'],alt=plan==='i26'?'i40':'i26',P=ROADS[plan].short,O=ROADS[alt].short;
- if(closed(plan)&&closed(alt))return{h:'Both roads may be blocked',p:'Check the state road maps before leaving or at the next stop.',bad:1};
+ if(closed(plan)&&closed(alt))return{h:'Both roads may be blocked',p:'Wait at the next stop and check in again before choosing.',bad:1};
  if(closed(plan))return{h:`Take ${O}`,p:`${P} looks closed or blocked.`,pick:alt,bad:1};
  if(closed(alt))return{h:`Take ${P}`,p:`${O} looks closed or blocked.`,pick:plan};
- if(!a||!o)return{h:`Plan on ${P}`,p:st.home?'The morning is usually quieter in the gorge. Check DriveNC before leaving.':'It avoids the one-lane gorge on a busy Saturday. Check both roads at lunch.',pick:plan};
+ if(!a||!o)return{h:`Plan on ${P}`,p:st.home?'The morning is usually quieter in the gorge.':'It avoids the one-lane gorge on a busy Saturday. Check in at lunch to compare both roads.',pick:plan};
  const gap=a.min-o.min;
  if(!st.home){
   if(gap>50)return{h:'Consider I-40',p:`I-26 is running slow. I-40 through the gorge is about ${m(gap)} faster right now.`,pick:alt};
   if(gap<=0)return{h:'Take I-26',p:`It\u2019s ${gap<-4?'about '+m(-gap)+' faster than':'as fast as'} I-40 right now, and it avoids the one-lane gorge.`,pick:plan};
-  return{h:'Take I-26',p:`I-40 is about ${m(gap)} faster right now${o.delay>=10?`, even with ${m(o.delay)} of delay`:''}, but the gorge can back up quickly. ${gap>=25&&o.delay<10&&!st.plan&&!busy('i40')?'If one lane doesn\u2019t bother you, I-40 is a fair choice.':'I-26 is the safer bet.'}`,pick:plan}}
+  return{h:'Take I-26',p:`I-40 is about ${m(gap)} faster right now${o.delay>=10?`, even with ${m(o.delay)} of delay`:''}, but the gorge can back up quickly. ${gap>=25&&o.delay<10&&!st.plan&&!busy('i40')&&!risk?'If one lane doesn\u2019t bother you, I-40 is a fair choice.':'I-26 is the safer bet.'}`,pick:plan}}
  if(gap>=0)return{h:'Take I-26',p:`The gorge is slow. I-26 is ${gap>4?'about '+m(gap)+' faster':'just as fast'} right now.`,pick:alt};
  return{h:'Take I-40',p:`It\u2019s about ${m(-gap)} faster than I-26 right now${a.delay>=10?`, even with ${m(a.delay)} of delay`:''}.`,pick:plan}}
 let roadAt=0,roadKey='',roadRun=0;
@@ -391,17 +404,18 @@ async function traffic(){const st=drive(),el=$('road');if(!st){el.hidden=true;re
  const key=(st.home?'h':'g')+(st.at||'')+(st.plan||'');if(key===roadKey&&Date.now()-roadAt<27e4)return;
  roadKey=key;roadAt=Date.now();const run=++roadRun,on=!!window.TT_KEY,ok=p=>p.then(v=>({v}),()=>({fail:1}));
  if(el.hidden){el.hidden=false;el.innerHTML='<div class="hd">Checking the roads…</div>'}
- const [tn,tt,...rt]=await Promise.all([ok(tnReports(st)),on?ok(ttReports(st)):{off:1},...(on?st.ids.map(id=>ok(timeRoad(id,st))):[])]);
+ const [tn,nc,tt,...rt]=await Promise.all([ok(tnReports(st)),ok(ncReports(st)),on?ok(ttReports(st)):{off:1},...(on?st.ids.map(id=>ok(timeRoad(id,st))):[])]);
  if(run!==roadRun)return;
- const res=rt.filter(x=>x.v).map(x=>x.v),seen=[],reps=[...(tn.v||[]),...(tt.v||[])].sort((a,b)=>b.sev-a.sev||(b.t||0)-(a.t||0)).filter(x=>!seen.some(y=>y.what===x.what&&y.id===x.id&&Math.abs(y.mi-x.mi)<3)&&seen.push(x)),A=advise(st,res,reps);
+ const res=rt.filter(x=>x.v).map(x=>x.v),seen=[],N=nc.v?.on?nc.v:null,reps=[...(N?N.reps:[]),...(tn.v||[]),...(tt.v||[])].sort((a,b)=>b.sev-a.sev||(b.nc||0)-(a.nc||0)||(b.t||0)-(a.t||0)).filter(x=>!seen.some(y=>y.what===x.what&&y.id===x.id&&Math.abs(y.mi-x.mi)<3)&&seen.push(x)),risk=nc.fail||N&&(N.winter.some(x=>x.c==='Haywood')||N.signs.some(x=>x.id==='i40'&&/CRASH|DELAY|CLOS|STOP|SLOW|BACK/i.test(x.text))),A=advise(st,res,reps,risk);
  if(st.plan)A.p=A.p.replace(' right now','');
  const from=st.from?`From the ${fmt(st.at)} check-in`:st.home?'From Asheville':'From Louisville',when=st.plan?`, forecast for a ${fmt(st.plan)} start`:'';
  const cards=st.ids.map(id=>res.find(r=>r.id===id)).filter(Boolean).map(r=>`<div class="rd${A.pick===r.id?' pick':''}"><b>${r.blocked?'Possible closure':esc(dur(r.min*6e4))}</b><span>${st.mi!=null&&st.home&&st.mi<=SPLIT?'I-75 and I-64':ROADS[r.id].name}${r.blocked?'':`, ${Math.round(r.mi)} mi<br>${r.delay>=5?`<span class="bad">${esc(dur(r.delay*6e4))} of traffic delay</span>`:'No major delay'}`}</span></div>`).join('');
- const miss=[tn.fail&&'Tennessee reports',tt.fail&&'North Carolina reports',on&&res.length<st.ids.length&&'drive times'].filter(Boolean);
+ const miss=[tn.fail&&'Tennessee reports',nc.fail&&'DriveNC reports',tt.fail&&!N&&'TomTom reports',on&&res.length<st.ids.length&&'drive times'].filter(Boolean);
  el.innerHTML=`<div class="hd"><span>${st.ids.length>1?'Route advice':'Road ahead'}</span><span>Updated ${esc(fmt(Date.now()))}</span></div><h2${A.bad?' class="bad"':''}>${esc(A.h)}</h2><p>${esc(A.p)}</p>${cards?`<div class="rds">${cards}</div><div class="hd">${esc(from+when)}. Driving time only, no stops.</div>`:''}
- ${reps.length?`<ul>${reps.slice(0,5).map(x=>`<li><b>${esc(x.what)}</b>${x.road?' on '+x.road:' on '+(x.mi>SPLIT?ROADS[x.id].short+' route':'the route')} near ${esc(x.near)}${x.delay?`, about ${x.delay} min of delay`:''}${x.t?` (${esc(ago(x.t))})`:''}</li>`).join('')}</ul>`:tn.v?`<p style="margin-top:8px">No ${tt.v?'':'Tennessee '}crash or jam reports ${st.last?'ahead ':''}on the route right now.</p>`:''}
- ${miss.length?`<p class="bad" style="margin-top:8px">Couldn\u2019t load ${esc(miss.length>2?miss.slice(0,-1).join(', ')+' or '+miss[miss.length-1]:miss.join(' or '))}. Check the maps below.</p>`:''}
- <div class="src">${on?'Drive times: TomTom. ':'Live drive times aren\u2019t on yet, and North Carolina isn\u2019t covered here. '}Tennessee reports: Waze users, through TDOT. Confirm: <a href="https://drivenc.gov/">DriveNC</a>, <a href="https://smartway.tn.gov/">SmartWay</a>, <a href="https://goky.ky.gov/">GoKY</a>. Passenger checks, driver drives.</div>`;}
+ ${reps.length?`<ul>${reps.slice(0,5).map(x=>`<li><b>${esc(x.what)}</b>${x.road?' on '+x.road:' on '+(x.mi>SPLIT?ROADS[x.id].short+' route':'the route')} near ${esc(x.near)}${x.text?`: ${esc(x.text.length>170?x.text.slice(0,168)+'\u2026':x.text)}`:''}${x.delay?`, about ${x.delay} min of delay`:''}${x.t?` (${esc(ago(x.t))})`:''}</li>`).join('')}</ul>`:tn.v?`<p style="margin-top:8px">No ${tt.v?'':'Tennessee '}crash or jam reports ${st.last?'ahead ':''}on the route right now.</p>`:''}
+ ${N&&(N.signs.length||N.winter.length)?`<ul>${N.signs.map(x=>`<li><b>Highway sign</b> on ${x.road} near ${esc(x.near)}: \u201c${esc(x.text)}\u201d</li>`).join('')}${N.winter.map(x=>`<li><b>Winter conditions</b>, ${esc(x.c)} County interstates: ${esc(x.s)}</li>`).join('')}</ul>`:''}
+ ${miss.length?`<p class="bad" style="margin-top:8px">Couldn\u2019t load ${esc(miss.length>2?miss.slice(0,-1).join(', ')+' or '+miss[miss.length-1]:miss.join(' or '))}. ${nc.fail||tn.fail?'Check the state maps below.':''}</p>`:''}
+ <div class="src">${on?'Drive times: TomTom. ':'Live drive times aren\u2019t on. '}${N?`North Carolina: DriveNC, ${esc(ago(N.at))}. `:''}Tennessee: Waze users, through TDOT. State maps: <a href="https://drivenc.gov/">DriveNC</a>, <a href="https://smartway.tn.gov/">SmartWay</a>, <a href="https://goky.ky.gov/">GoKY</a>. Passenger checks, driver drives.</div>`;}
 setInterval(()=>{if(!document.hidden)traffic()},300000);
 const trail=L.layerGroup().addTo(map);
 async function load(){try{const r=await rpc('avb_trail',{});if(r.status===404){$('seen').textContent='Check-ins aren\u2019t turned on yet.';return}if(!r.ok)throw 0;rows=await r.json();clock();traffic();trail.clearLayers();
