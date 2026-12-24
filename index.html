@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#172d4f">
+<title>Asheville Birthday Vaca</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f8efd9;--card:#fffaf0;--ink:#172d4f;--mute:#4c5b70;--red:#b93a22;--gold:#e9a93c;--teal:#2c6a78;--rule:#dccfae}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"League Gothic","Arial Narrow",sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.015em}
+h1{font-size:clamp(52px,9vw,112px);text-transform:uppercase}
+h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:14px}
+h3{font-size:27px;margin-bottom:6px}
+p{margin:0}
+a{color:var(--teal);text-underline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.hero{position:relative;background:linear-gradient(#f7d88f,#f8e7bd 62%);overflow:hidden;height:clamp(330px,40vw,470px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:clamp(24px,3.6vw,46px)}
+.hero p{font-size:clamp(17px,1.6vw,21px);max-width:33ch;margin-top:10px}
+.hero .bd{font-weight:700;color:#9c2c17}
+#map{height:min(72vh,720px);min-height:430px;background:#f3e3bb;border-block:6px solid var(--ink);z-index:0}
+.leaflet-container{font:14px "Libre Franklin",sans-serif}
+.lbl{white-space:nowrap;font:600 13px "Libre Franklin",sans-serif;color:#172d4f;text-shadow:0 0 2px #fff6dd,0 0 3px #fff6dd,0 0 4px #fff6dd,0 0 5px #fff6dd}
+.lbl.big{font-size:14.5px}
+.lbl.st{font:26px "League Gothic",sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.5;text-shadow:none}
+.lbl.ft{font:italic 14px "Libre Franklin",sans-serif;color:#fff3d2;text-shadow:0 0 3px #172d4f,0 0 5px #172d4f}
+.lbl.left{transform-origin:0 0}.lbl.left span{position:absolute;right:0;top:0}
+.lo .lbl.sm,.lo .lbl.ft{display:none}
+.spot{display:none}.near .spot{display:block}.near .far{display:none}
+.pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff6dd;font-weight:700;border:2px solid #fff6dd;box-shadow:0 2px 5px #0006}
+.pin.w{background:var(--gold);color:var(--ink)}.pin.e{background:var(--red)}.pin.v{background:var(--teal);width:26px;height:26px;font-size:13px}
+.leaflet-popup-content{font:15px/1.45 "Libre Franklin",sans-serif;margin:12px 14px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--ink);border-radius:6px}
+.trk,.ckf,.mapbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-top:14px}
+.mapbar{justify-content:space-between;padding-bottom:14px}
+.clock{flex-basis:100%;font:28px/1.15 "League Gothic",sans-serif;letter-spacing:.015em;padding:12px 16px;border-radius:6px;background:var(--ink);color:#fff6dd}
+.clock small{display:block;font:400 14.5px/1.45 "Libre Franklin",sans-serif;letter-spacing:0;color:#d3deea;margin-top:3px}
+.clock .late{color:#ffb39c}.clock .ok{color:#a9dcc0}
+.tb,.seg button{font:600 16px "Libre Franklin",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.tb.acc{background:var(--red);border-color:var(--red);color:#fff}
+.tb[aria-pressed=true]{background:var(--ink);color:#fff6dd}
+.tb:disabled{opacity:.6}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;font-size:15px;padding:0 13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff6dd}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.seg button:focus-visible{outline-offset:-4px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:26px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
+#seen{font-size:15px;color:var(--mute)}#seen b{color:var(--ink)}
+.ckf label{font-size:14px;margin-right:6px}
+.ckf input{font:16px "Libre Franklin",sans-serif;min-height:44px;padding:0 12px;border-radius:6px;border:2px solid var(--ink);background:#fff;color:var(--ink);width:min(100%,260px)}
+#ck-code{width:9em;text-transform:uppercase}
+#ck-msg.err{color:var(--red);font-weight:600}
+#mepanel{position:absolute;z-index:520;left:50%;transform:translateX(-50%);top:12px;max-width:calc(100% - 120px);background:#fffaf0f2;border-radius:6px;padding:8px 14px;box-shadow:0 2px 8px #0004;text-align:center}
+.me{width:18px;height:18px;border-radius:50%;background:#1f6fe0;border:3px solid #fff;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #1f6fe099}70%,100%{box-shadow:0 0 0 16px #1f6fe000}}
+@media(prefers-reduced-motion:reduce){.me{animation:none}}
+.seen{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);border:2px solid var(--ink);font-size:15px}
+.ckdot{width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+section{padding:40px 0}
+.lead{max-width:68ch;margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 24px;margin:20px 0 0}
+.figs b{display:block;font:44px/1 "League Gothic",sans-serif}
+.figs span{font-size:14.5px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
+.tl time{font:24px/1.1 "League Gothic",sans-serif}
+.tl strong{display:block}.tl p{color:var(--mute);font-size:15px}
+.tl .hot strong{color:var(--red)}
+.band{background:var(--ink);color:#fff6dd}
+.band a{color:#f6cf7e}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 36px}
+.day{border-top:4px solid var(--gold);padding-top:12px}
+.day .wx{color:#f6cf7e;font-weight:600;margin-bottom:8px}
+.day ul{margin:0;padding-left:18px}.day li{margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.card ul{margin:6px 0 0;padding-left:18px}.card li{margin-bottom:5px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+td b{font-size:17px}
+td small{display:block;color:var(--mute);font-size:14px}
+footer{padding:26px 0 46px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:600px){.hero{height:330px}h1{font-size:11.6vw}.hero p{font-size:16px;max-width:none;margin-top:6px}.lbl.st{font-size:17px}.lbl{font-size:12px}.pin{transform:scale(.88)}#map{height:62vh}.seg{width:100%}.seg button{flex:1;padding:0 4px;font-size:14.5px}.tl li{grid-template-columns:74px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <svg id="ridges" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+ <div class="wrap">
+  <h1>Asheville Birthday Vaca</h1>
+  <p class="bd">Happy birthday! The mountains saved you a seat.</p>
+  <p>Louisville to Asheville, December 26–30, 2026</p>
+ </div>
+</header>
+
+<div id="map" role="region" aria-label="Route map"><div id="mepanel" hidden></div></div>
+<div class="wrap trk">
+ <div id="clock" class="clock" aria-live="polite"></div>
+ <button id="b-check" class="tb acc" hidden>Check in</button>
+ <button id="b-me" class="tb" aria-pressed="false">Show where I am</button>
+ <span id="seen" aria-live="polite">Loading check-ins…</span>
+</div>
+<form id="ckform" class="wrap ckf" hidden>
+ <label for="ck-note">Note, optional</label>
+ <input id="ck-note" maxlength="140" placeholder="Coffee in Berea, all good" autocomplete="off">
+ <span id="ck-codewrap" hidden><label for="ck-code">Check-in code</label><input id="ck-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"></span>
+ <button type="submit" class="tb acc" id="ck-send">Send check-in</button>
+ <button type="button" class="tb" id="ck-cancel">Cancel</button>
+ <span id="ck-msg" aria-live="polite"></span>
+</form>
+<div class="wrap mapbar">
+ <div class="seg" role="group" aria-label="Zoom to"><button data-z="all">Whole trip</button><button data-z="gorge">The gorge</button><button data-z="avl">Around Asheville</button></div>
+ <div class="seg" role="group" aria-label="Map style"><button id="b-poster" aria-pressed="true">Blue Ridge poster</button><button id="b-modern" aria-pressed="false">Modern detail</button></div>
+ <div class="key"><span><i style="background:#c8402a"></i>Route</span><span><i style="background:#e9a93c;height:12px"></i>One-lane gorge</span><span><i style="background:repeating-linear-gradient(90deg,#172d4f 0 6px,transparent 6px 10px)"></i>US-25E alternate</span></div>
+</div>
+
+<section class="wrap" id="drive">
+ <h2>Leave at 9, in Asheville a little after 4</h2>
+ <p class="lead">Saturday looks like the best travel day of the week: dry and mostly sunny the whole way, around 50°F by afternoon. The one slow spot is I-40 through the Pigeon River Gorge, still down to one lane each way at 35 mph after Hurricane Helene.</p>
+ <div class="figs">
+  <div><b>355 mi</b><span>each way on I-64, I-75 and I-40</span></div>
+  <div><b>≈6 h 10 min</b><span>driving, plus an hour of stops</span></div>
+  <div><b>Sat ≈4:10 PM</b><span>arrival, over an hour before sunset</span></div>
+  <div><b>All Eastern</b><span>no time change on this route</span></div>
+ </div>
+ <div class="two" style="margin-top:32px">
+  <div><h3>Saturday, Dec 26: the drive there</h3><ol class="tl" id="tl-go"></ol></div>
+  <div><h3>Wednesday, Dec 30: the drive home</h3><ol class="tl" id="tl-home"></ol></div>
+ </div>
+ <p style="color:var(--mute);font-size:14px;margin-top:12px">Treat times as ±20 minutes, and allow more if holiday traffic backs up at the gorge. The 10:00 AM start on Wednesday is an assumption. Stops are suggested exits, not specific businesses.</p>
+</section>
+
+<section class="band" id="asheville"><div class="wrap">
+ <h2>Four nights in Asheville</h2>
+ <p class="lead">A suggested shape for the trip, arranged around the weather and what's open. Confirm hours before you go; holiday week changes them.</p>
+ <div class="days" id="days"></div>
+</div></section>
+
+<section class="wrap" id="weather">
+ <h2>Weather for both drives</h2>
+ <p class="lead" id="wxnote">National Weather Service forecast from Wednesday evening, December 23.</p>
+ <table><thead><tr><th>Place</th><th>Sat, Dec 26</th><th>Wed, Dec 30</th></tr></thead><tbody id="wx"></tbody></table>
+</section>
+
+<section class="wrap" id="watch" style="padding-top:0">
+ <h2>What to watch for</h2>
+ <div class="cards">
+  <div class="card"><h3>The gorge on I-40</h3><p>From Tennessee exit 447 to North Carolina exit 7, about 12 miles, traffic runs one lane each way at 35 mph. The schedule allows 10 extra minutes; a holiday weekend backup can take much longer.</p><ul><li>Check <a href="https://drivenc.gov/">DriveNC</a> at lunch. This week's heavy rain makes rockslides more likely.</li><li>If it's closed, take I-81 north from I-40 exit 421, then I-26 east through Johnson City. Allow at least an extra hour.</li></ul></div>
+  <div class="card"><h3>Road status</h3><ul><li>Kentucky: <a href="https://goky.ky.gov/">GoKY</a></li><li>Tennessee: <a href="https://smartway.tn.gov/">TDOT SmartWay</a>. Tennessee has paused construction lane closures through January 3, apart from long-term ones.</li><li>North Carolina: <a href="https://drivenc.gov/">DriveNC</a></li></ul></div>
+  <div class="card"><h3>Sun glare</h3><p>Saturday, the low sun is nearly ahead on I-64 from 9:00 to about 9:40 AM, then moderate until late morning. Wednesday, it's low ahead on I-64 west of Lexington from about 4:10 PM until home. Bring sunglasses and clean the inside of the windshield.</p></div>
+  <div class="card"><h3>Ice and mountain cold</h3><p>Rain and snow are likely Sunday into Sunday night, with lows in the 20s, so side roads and bridges may be slick Monday morning. Wednesday starts near 22°F. Let the frost burn off before heading out.</p></div>
+  <div class="card"><h3>US-25E alternate</h3><p>From Corbin, US-25E runs through the Cumberland Gap Tunnel to Morristown and skips Knoxville. It's about 19 miles shorter and takes about the same time, with traffic lights and fewer places to stop. It still uses the gorge.</p></div>
+  <div class="card"><h3>Before you leave</h3><ul><li>Book timed tickets and birthday dinner now.</li><li>Check forecasts: <a href="https://www.weather.gov/mrx/">Knoxville area</a>, <a href="https://www.weather.gov/gsp/">Asheville area</a>.</li><li>Pack an ice scraper, water, a blanket and a phone charger.</li></ul></div>
+ </div>
+</section>
+
+<footer><div class="wrap">Planned December 23, 2026. Forecasts: National Weather Service. Route: OpenStreetMap data via OSRM, adjusted for normal traffic. Gorge conditions: NCDOT reports through summer 2026, the latest found. Map: AWS Terrain Tiles, Natural Earth and US Census outlines; poster art made for this trip.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),T=window.TRIP;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* hero: paper ridges, firs and birthday candles */
+{const c=['#c3c594','#7fa78f','#5d9592','#437f90','#28527a','#172d4f'];let s='<circle cx="1050" cy="205" r="92" fill="#e2683a"/><circle cx="1050" cy="205" r="112" fill="none" stroke="#e2683a" stroke-width="3" opacity=".5"/>';
+ const y=(i,x)=>228+i*36+Math.sin(x/(150-i*9)+i*2.1)*(26-i*2)+Math.sin(x/(57-i*3)+i*4.7)*(11-i*.8)+Math.sin(x/19+i)*2.4;
+ c.forEach((f,i)=>{let d='M-20 460';for(let x=-20;x<=1220;x+=10)d+=`L${x} ${y(i,x).toFixed(1)}`;s+=`<path d="${d}L1220 460Z" fill="${f}"/>`});
+ for(let k=0;k<46;k++){const x=8+k*26.4+Math.sin(k*7)*8,b=y(5,x)+9,h=30+Math.abs(Math.sin(k*3.3))*24;
+  if(k%6===3)s+=`<rect x="${x-3}" y="${b-h-8}" width="6" height="${h+12}" fill="${k%4?'#f8efd9':'#e2683a'}"/><path d="M${x} ${b-h-30}q8 12 0 20q-8 -8 0 -20" fill="#ffc94d"/>`;
+  else s+=`<path d="M${x} ${b-h}l${h*.3} ${h+4}h${-h*.6}z" fill="#101f38"/>`}
+ $('ridges').innerHTML=s}
+/* timelines */
+const tl=a=>a.map(r=>`<li class="${r[3]?'hot':''}"><time>${r[0]}</time><div><strong>${r[1]}</strong><p>${r[2]}</p></div></li>`).join('');
+$('tl-go').innerHTML=tl([['9:00 AM','Leave Louisville','Full tank. I-265 to I-64 east. Low sun ahead for the first 40 minutes.'],['10:10 AM','Lexington','Join I-75 south.'],['10:45 AM','Berea, KY: coffee (15 min)','Exit 76.'],['12:05 PM','Jellico Mountain, Tennessee line','Long grades and curves on I-75.'],['1:25 PM','Strawberry Plains, TN: lunch and gas (45 min)','I-40 exit 398, just past Knoxville. Check DriveNC here before going on.'],['2:55 PM','Pigeon River Gorge','One lane each way at 35 mph for about 12 miles.',1],['4:10 PM','Asheville','Sunset is about 5:25 PM.']]);
+$('tl-home').innerHTML=tl([['10:00 AM','Leave Asheville','I-40 west. Check DriveNC first.'],['10:45 AM','Pigeon River Gorge','One lane each way at 35 mph.',1],['12:00 PM','Strawberry Plains, TN: lunch and gas (45 min)','I-40 exit 398.'],['2:05 PM','Jellico Mountain, Kentucky line',''],['3:10 PM','Berea, KY: coffee (15 min)','Exit 76.'],['3:55 PM','Lexington','I-64 west, into the low sun after about 4:10.'],['5:10 PM','Home','Just before sunset, about 5:30 PM.']]);
+/* Asheville days */
+const L1=(u,t)=>`<a href="${u}">${t}</a>`;
+const DAYS=[
+ {d:'2026-12-26',h:'Saturday: arrive and unwind',w:'Mostly sunny, 49°F. Clear night, 27°F.',l:['Easy dinner downtown. '+L1('https://thelobstertrap.biz/','The Lobster Trap')+' is on Patton Avenue.','Or '+L1('https://ncarboretum.org/winter-lights/tickets-to-winter-lights/','Winter Lights')+' at the NC Arboretum: a one-mile walk through lit gardens, 6–10 PM nightly, last entry 9 PM. Tickets are $45–75 per car by date plus fees. Saturday is a peak date.']},
+ {d:'2026-12-27',h:'Sunday: the indoor day',w:'Rain and snow likely, 42°F.',l:[L1('https://www.biltmore.com/christmas','Christmas at Biltmore')+'. The house is decorated through January 10. Entry is by timed reservation, so book now, by day or for a Candlelight evening.','Gingerbread houses at the '+L1('https://www.omnihotels.com/hotels/asheville-grove-park','Omni Grove Park Inn')+': open to non-guests after 6 PM on Sundays. Parking is about $35.']},
+ {d:'2026-12-28',h:'Monday: views and fireplaces',w:'Mostly sunny, 43°F. Breezy.',l:['The gingerbread display is open to non-guests Monday and Tuesday, parking permitting. It closes to them again Wednesday. Stay for a drink by the lobby fireplaces.','Drive the short open stretch of the Blue Ridge Parkway between US-74A and NC-191. '+L1('https://www.nps.gov/blri/planyourvisit/roadclosures.htm','Higher sections')+' toward Craggy Gardens and Mount Pisgah were closed for winter as of December 20.',L1('https://posanarestaurant.com/','Posana')+' downtown is opening for dinner Monday and Tuesday this week. Cúrate is closed Mondays.']},
+ {d:'2026-12-29',h:'Tuesday: art and the big dinner',w:'Mostly sunny, 42°F.',l:['Browse studios in the '+L1('https://www.riverartsdistrict.com/','River Arts District')+'. Many have reopened since Helene, but not all, so check the list first.','Birthday dinner: '+L1('https://www.curatetapasbar.com/location/curate-bar-de-tapas/','Cúrate')+' for Spanish tapas (Tuesday 11 AM–9:30 PM), or '+L1('https://www.jargonrestaurant.com/','Jargon')+' in West Asheville. Reserve either one now.']},
+ {d:'2026-12-30',h:'Wednesday: one more coffee',w:'Mostly sunny, 42°F.',l:['Slow breakfast, then on the road by about 10 AM to get home before dark.','More ideas and hours: '+L1('https://www.exploreasheville.com/','Explore Asheville')+' and the '+L1('https://airasheville.org/2026-holiday-hours-at-air-member-restaurants/','independent restaurants\u2019 holiday hours')+'.']}];
+const drawDays=()=>$('days').innerHTML=DAYS.map(x=>`<div class="day"><h3>${x.h}</h3><p class="wx">${esc(x.w)}</p><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+/* forecast: saved copy first, then refreshed from the National Weather Service */
+const G='https://api.weather.gov/gridpoints/',WX=[
+ ['Louisville','LMK/56,82',['Mostly Sunny',49,'S 8 to 12 mph'],['Mostly Sunny',40,'NW 5 mph']],
+ ['Berea, KY','LMK/104,51',['Mostly Sunny',50,'SW 5 to 10 mph'],['Mostly Sunny',39,'NW 0 to 3 mph']],
+ ['Jellico Mountain','MRX/59,67',['Mostly Sunny',45,'S 0 to 5 mph'],['Mostly Sunny',39,'Calm']],
+ ['Knoxville','MRX/71,51',['Mostly Sunny',48,'SW 0 to 5 mph'],['Mostly Sunny',42,'Calm']],
+ ['Pigeon River Gorge','GSP/35,81',['Mostly Sunny',52,'Calm'],['Mostly Sunny',43,'NW 0 to 5 mph']],
+ ['Asheville','GSP/56,75',['Mostly Sunny',49,'SW 0 to 5 mph'],['Mostly Sunny',42,'NW 3 to 7 mph']]];
+const low=t=>t[0]+t.slice(1).toLowerCase();
+const cell=c=>`<td><b>${esc(c[1])}°F</b> ${esc(low(c[0]))}<small>${/calm/i.test(c[2])?'Calm':'Wind '+esc(c[2])}</small></td>`;
+const drawWx=()=>$('wx').innerHTML=WX.map(r=>`<tr><td>${r[0]}</td>${cell(r[2])}${cell(r[3])}</tr>`).join('');
+drawDays();drawWx();
+(async()=>{const got=await Promise.allSettled(WX.map(async r=>{const x=await fetch(G+r[1]+'/forecast',{headers:{Accept:'application/geo+json'}});if(!x.ok)throw 0;return(await x.json()).properties}));
+ let n=0,stamp;got.forEach((g,i)=>{if(g.status!=='fulfilled')return;const P=g.value.periods,day=d=>P.find(p=>p.isDaytime&&p.startTime.startsWith(d));n++;stamp=g.value.updateTime||stamp;
+  ['2026-12-26','2026-12-30'].forEach((d,j)=>{const p=day(d);if(p)WX[i][2+j]=[p.shortForecast,p.temperature,/^0 mph/.test(p.windSpeed)?'Calm':(p.windDirection+' '+p.windSpeed).trim()]});
+  if(i===WX.length-1)DAYS.forEach(x=>{const p=day(x.d),q=P.find(p=>!p.isDaytime&&p.startTime.startsWith(x.d));if(p){const r=p.probabilityOfPrecipitation?.value;x.w=`${low(p.shortForecast)}, ${p.temperature}°F`+(r>=20?`, ${r}% chance of rain or snow`:'')+'.'+(q?` Night low ${q.temperature}°F.`:'')}})});
+ if(n){drawWx();drawDays();$('wxnote').textContent=n===WX.length&&stamp?`National Weather Service forecast, updated ${new Date(stamp).toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})} Eastern. Days already past keep their last saved forecast.`:'National Weather Service forecast. Some places couldn\u2019t be refreshed and show the December 23 forecast.'}
+})();
+
+if(window.L&&T){
+const ll=c=>[c[1],c[0]],mapEl=$('map');
+const map=L.map('map',{scrollWheelZoom:false,zoomSnap:.25,minZoom:5,maxZoom:12.5,maxBounds:T.bounds,maxBoundsViscosity:1});
+L.control.scale({metric:false,position:'bottomright',maxWidth:140}).addTo(map);
+map.attributionControl.setPrefix(false).addAttribution('AWS Terrain Tiles · Natural Earth · © OpenStreetMap contributors');
+const views={all:[[35.4,-85.95],[38.6,-81.8]],gorge:[[35.5,-83.3],[36.0,-82.75]],avl:[[35.46,-82.68],[35.65,-82.45]]};
+const go=v=>map.fitBounds(views[v],{padding:[10,10]});
+const hv=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[1]-a[1])*r/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((b[0]-a[0])*r/2)**2;return 7917.6*Math.asin(Math.sqrt(x))};
+const cum=[0];for(let i=1;i<T.route.length;i++)cum.push(cum[i-1]+hv(T.route[i-1],T.route[i]));
+const TOT=T.total,SC=(TOT-T.startMile)/cum[cum.length-1],mileAt=i=>T.startMile+cum[i]*SC,ptAt=m=>ll(T.route[Math.max(0,cum.findIndex((c,i)=>mileAt(i)>=m))]);
+const AVL=[-82.5515,35.5951];
+const stops=[
+ {n:'Louisville',ll:ptAt(0),k:'e',s:'A',t:'Leave Sat 9:00 AM · home Wed ≈5:10 PM',d:'I-265 to I-64.'},
+ {n:'Berea, KY, exit 76',ll:ptAt(109),k:'',s:'1',t:'Sat ≈10:45 AM · Wed ≈3:10 PM',d:'Coffee, 15 minutes.'},
+ {n:'Strawberry Plains, TN, exit 398',ll:ptAt(255),k:'',s:'2',t:'Sat ≈1:25 PM · Wed ≈12:00 PM',d:'Lunch and gas, 45 minutes.'},
+ {n:'Pigeon River Gorge',ll:ptAt(306),k:'w',s:'!',t:'Sat ≈2:55 PM · Wed ≈10:45 AM',d:'One lane each way, 35 mph. Check DriveNC first.'},
+ {n:'Asheville',ll:ll(AVL),k:'e',s:'★',t:'Arrive Sat ≈4:10 PM · leave Wed 10:00 AM',d:'Four nights. Happy birthday!'}];
+const spots=[['Biltmore House',35.5406,-82.5525,'Timed reservations. Christmas display through January 10.'],['Omni Grove Park Inn',35.6206,-82.5421,'Gingerbread houses. Non-guests: Sunday after 6 PM, Monday and Tuesday.'],['NC Arboretum',35.4976,-82.6090,'Winter Lights, 6–10 PM nightly through January 3.'],['River Arts District',35.5860,-82.5675,'Studios and galleries. Check which are open.'],['Folk Art Center',35.5925,-82.4810,'Mountain crafts on the Blue Ridge Parkway. Check winter hours.']];
+const S={poster:{state:{color:'#172d4f',weight:1.4,opacity:.55,dashArray:'8 5'},I:{color:'#172d4f',weight:1.3,opacity:.32},F:null,river:{color:'#fff3d2',weight:1.6,opacity:.75},lake:{color:'#fff3d2',weight:1,fillColor:'#dcebe4',fillOpacity:.9},casing:{color:'#fff3d2',weight:9,opacity:.95},route:{color:'#c8402a',weight:5},gorge:{color:'#e9a93c',weight:19,opacity:.85},alt:{color:'#172d4f',weight:3,dashArray:'7 7',opacity:.85}},
+ modern:{state:{color:'#46535f',weight:1.3,opacity:.7,dashArray:'6 4'},I:{color:'#a14a2c',weight:2,opacity:.65},F:{color:'#7b6338',weight:1,opacity:.45},river:{color:'#3f87bd',weight:1.4,opacity:.85},lake:{color:'#3f87bd',weight:.6,fillColor:'#9cc7e6',fillOpacity:.95},casing:{color:'#fff',weight:9,opacity:.95},route:{color:'#c8402a',weight:5},gorge:{color:'#f2b705',weight:19,opacity:.6},alt:{color:'#24344a',weight:3,dashArray:'7 7',opacity:.85}}};
+const lbl=(c,t,cls='')=>L.marker(c,{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl '+cls,html:/left/.test(cls)?`<span>${esc(t)}</span>`:esc(t),iconSize:/left/.test(cls)?[0,0]:null,iconAnchor:[/left/.test(cls)?8:/off/.test(cls)?-20:-8,10]})});
+const pin=(s,cls,sz,wrap)=>L.divIcon({className:wrap||'',html:`<div class="pin ${cls}">${s}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});
+let group,mode;
+function draw(m){mode=m;const s=S[m];group?.remove();group=L.layerGroup().addTo(map);const add=x=>x.addTo(group);
+ add(L.imageOverlay(`terrain-${m}.webp`,T.bounds));add(L.imageOverlay(`inset-${m}.webp`,T.inset));
+ T.lakes.forEach(l=>add(L.polygon(l.map(ll),s.lake)));T.rivers.forEach(r=>add(L.polyline(r.c.map(ll),{...s.river,interactive:false})));
+ T.states.forEach(a=>add(L.polyline(a.map(ll),{...s.state,interactive:false})));
+ T.roads.forEach(r=>{const q=s[r.l];if(q)add(L.polyline(r.c.map(ll),{...q,interactive:false}))});
+ add(L.polyline(T.gorge.map(ll),s.gorge).bindTooltip('Pigeon River Gorge: one lane each way, 35 mph',{sticky:true}));
+ add(L.polyline(T.alt.map(ll),s.alt).bindTooltip('US-25E alternate through Cumberland Gap',{sticky:true}));
+ add(L.polyline(T.route.map(ll),s.casing));add(L.polyline(T.route.map(ll),s.route));
+ [['Kentucky',37.45,-86.3],['Tennessee',35.75,-85.7],['North Carolina',35.75,-80.7],['Virginia',37.35,-79.7],['West Virginia',38.75,-81.2],['Ohio',39.4,-83.2],['Indiana',38.95,-86.7],['Georgia',34.2,-84.0],['South Carolina',34.35,-81.6]].forEach(a=>add(lbl([a[1],a[2]],a[0],'st')));
+ [['Great Smoky Mountains',35.5,-84.3],['Blue Ridge',36.0,-82.15],['Cumberland Mountains',36.75,-83.35]].forEach(a=>add(lbl([a[1],a[2]],a[0],'ft')));
+ const named=[['Louisville',38.2527,-85.7585,'big left'],['Lexington',38.0406,-84.5037,'big'],['Berea',37.5687,-84.2963,'sm off'],['London',37.129,-84.0833,'sm'],['Corbin',36.9487,-84.0969,'sm'],['Jellico',36.588,-84.127,'sm'],['Knoxville',35.9606,-83.9207,'big left'],['Newport',35.967,-83.1877,'sm'],['Asheville',35.5951,-82.5515,'big off'],['Morristown',36.214,-83.295,'sm']];
+ T.places.filter(p=>p.p>90000&&!named.some(n=>hv(p.c,[n[2],n[1]])<14)).map(p=>[p.n,p.c[1],p.c[0],p.p>400000?'big':'sm']).concat(named).forEach(p=>{if(!/off/.test(p[3]))add(L.circleMarker([p[1],p[2]],{radius:3.5,color:'#172d4f',weight:1.5,fillColor:'#fff6dd',fillOpacity:1,interactive:false}));add(lbl([p[1],p[2]],p[0],p[3]))});
+ T.miles.forEach(k=>add(L.circleMarker([k[1],k[0]],{radius:3,color:'#c8402a',weight:1.5,fillColor:'#fff',fillOpacity:1}).bindTooltip('Mile '+k[2])));
+ spots.forEach((p,i)=>{add(L.marker([p[1],p[2]],{title:p[0],icon:pin(i+1,'v',26,'spot')}).bindPopup(`<b>${p[0]}</b><br>${p[3]}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p[0]+' Asheville NC')}">Open in Google Maps</a>`));add(lbl([p[1],p[2]],p[0],'off spot'))});
+ stops.forEach(p=>add(L.marker(p.ll,{title:p.n,icon:pin(p.s,p.k,30)}).bindPopup(`<b>${p.n}</b><br>${p.t}<br>${p.d}`)));
+ $('b-poster').setAttribute('aria-pressed',m==='poster');$('b-modern').setAttribute('aria-pressed',m==='modern')}
+const zc=()=>{const z=map.getZoom();mapEl.classList.toggle('lo',z<7);mapEl.classList.toggle('near',z>=10.75)};map.on('zoomend',zc);
+let touched=false;['pointerdown','keydown'].forEach(e=>mapEl.addEventListener(e,()=>touched=true,{passive:true}));
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{touched=true;go(b.dataset.z);mapEl.scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('b-poster').onclick=()=>{history.replaceState(null,'',location.pathname);draw('poster')};$('b-modern').onclick=()=>{history.replaceState(null,'','#modern');draw('modern')};
+go('all');draw(location.hash==='#modern'?'modern':'poster');zc();
+map.on('click',()=>map.scrollWheelZoom.enable());mapEl.addEventListener('mouseleave',()=>map.scrollWheelZoom.disable());
+new ResizeObserver(()=>{map.invalidateSize();if(!touched)go('all')}).observe(mapEl);
+/* live position and check-ins */
+map.createPane('live');map.getPane('live').style.zIndex=640;
+const where=(lon,lat)=>{let d=1e9,i=0;T.route.forEach((r,k)=>{const x=hv([lon,lat],r);if(x<d){d=x;i=k}});return{mi:Math.round(mileAt(i)),off:d}};
+const D=Date.UTC,GO0=D(2026,11,26,14),GOd=D(2026,11,26,9),HO0=D(2026,11,30,15),HOd=D(2026,11,30,9);
+const homeward=t=>+new Date(t)>=HOd,inAvl=(lon,lat)=>hv([lon,lat],AVL)<14,atHome=(lon,lat)=>lat>38.1&&lon<-85.3;
+const desc=(lon,lat,t)=>{if(inAvl(lon,lat))return'in the Asheville area';if(atHome(lon,lat))return'in the Louisville area';const w=where(lon,lat);if(w.off>15)return`about ${Math.round(w.off)} mi off the planned route`;return homeward(t)?`${w.mi} mi from home`:`${TOT-w.mi} mi from Asheville`};
+const fmt=t=>new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});
+const dur=ms=>{const m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),k=m%60;return[d&&d+(d>1?' days':' day'),h&&h+' h',(!d&&(k||!h))&&k+' min'].filter(Boolean).join(' ')};
+const ago=t=>{const m=Date.now()-new Date(t);return m<9e4?'just now':dur(m)+' ago'};
+let watch=null,meMk,meAcc,first;const panel=$('mepanel'),bMe=$('b-me');
+const stopMe=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;meMk?.remove();meAcc?.remove();meMk=meAcc=null;bMe.setAttribute('aria-pressed','false');bMe.textContent='Show where I am'};
+bMe.onclick=()=>{if(watch!==null){stopMe();panel.hidden=true;return}
+ panel.hidden=false;if(!navigator.geolocation){panel.textContent='This browser can\u2019t share its location.';return}
+ bMe.setAttribute('aria-pressed','true');bMe.textContent='Hide my location';panel.textContent='Finding you…';first=true;
+ watch=navigator.geolocation.watchPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];
+  if(!meMk){meAcc=L.circle(c,{pane:'live',radius:p.coords.accuracy,color:'#1f6fe0',weight:1,fillOpacity:.12}).addTo(map);meMk=L.marker(c,{pane:'live',keyboard:false,icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map)}else{meMk.setLatLng(c);meAcc.setLatLng(c).setRadius(p.coords.accuracy)}
+  panel.innerHTML='<b>You are here</b><br>'+esc(desc(c[1],c[0],Date.now()));if(first){first=false;touched=true;map.setView(c,Math.max(map.getZoom(),9))}
+ },e=>{if(e.code===1)stopMe();panel.textContent=e.code===1?'Location is blocked for this site. Allow it in your browser\u2019s settings, then try again.':'Couldn\u2019t get a location fix yet. Still trying.'},{enableHighAccuracy:true,maximumAge:15000,timeout:30000})};
+const SB='https://trpfvlxoxsprjzenuhti.supabase.co/rest/v1/rpc/',KEY='sb_publishable_bCCBqRlktzqNmxtHXv2gRQ_NBcW0Qgr';
+const rpc=(f,b)=>fetch(SB+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});
+const plannedAt=(P,m)=>{for(let i=0;i<P.length-1;i++){const[a,s]=P[i],[b,t]=P[i+1];if(m>=a&&m<=b)return s+(b===a?0:(m-a)/(b-a)*(t-s))}return P[P.length-1][1]};
+let rows=[];
+function clock(){const now=Date.now(),c=$('clock'),set=(a,b)=>c.innerHTML=a+`<small>${b}</small>`,t=r=>+new Date(r.created_at);
+ const out=rows.filter(r=>t(r)>=GOd&&t(r)<HOd),back=rows.filter(r=>t(r)>=HOd);
+ const leg=(R,P,T0,rev,name,dest,done)=>{const dep=R.length?Math.min(...R.map(t)):T0,last=R[R.length-1],end=P[P.length-1][1]*6e4;let late=dep-T0,why=R.length?'from the first check-in':'by the schedule, no check-ins yet';
+  if(last){const w=where(last.lon,last.lat),m=rev?TOT-w.mi:w.mi;if(w.off<=15&&m>12&&!done(last)){late=t(last)-T0-plannedAt(P,m)*6e4;why='from the last check-in'}}
+  const eta=T0+end+late;if(now>eta+36e5)return set(`${name}: no arrival check-in yet`,`Expected about ${esc(fmt(eta))}.`);
+  const st=Math.abs(late)<9e5?'<span class="ok">right on plan</span>':`<span class="${late>0?'late':'ok'}">about ${esc(dur(Math.abs(late)))} ${late>0?'behind':'ahead of'} plan</span>`;
+  set(`${name}: ${esc(dur(now-dep))} on the road, ${st}`,`Estimated ${dest} ${esc(fmt(eta))}, ${why}.`)};
+ const isA=r=>inAvl(r.lon,r.lat),isH=r=>atHome(r.lon,r.lat);
+ const home=back.find(isH);
+ if(home)return set('<span class="ok">Home again!</span>',`Back in Louisville ${esc(fmt(home.created_at))}.`);
+ if(now>=HOd){const moving=back.filter(r=>!isA(r));if(now<HO0&&!moving.length)return set('Last morning in Asheville',`Planned to leave at 10:00 AM, in ${esc(dur(HO0-now))}.`);
+  const leave=back.filter(isA).pop();return leg(leave?[leave,...moving]:moving,T.plan_home,HO0,1,'Heading home','home',isH)}
+ const a=out.find(isA);if(a)return set('<span class="ok">Made it to Asheville!</span>',`Arrived ${esc(fmt(a.created_at))}. Heading home in ${esc(dur(HO0-now))}.`);
+ if(now<GO0&&!out.length)return set(`${esc(dur(GO0-now))} until the birthday trip`,'Leaving Louisville Saturday, December 26 at 9:00 AM.');
+ leg(out,T.plan_go,GO0,0,'On the way to Asheville','arrival',isA)}
+clock();setInterval(clock,30000);
+const trail=L.layerGroup().addTo(map);
+async function load(){try{const r=await rpc('avb_trail',{});if(r.status===404){$('seen').textContent='Check-ins aren\u2019t turned on yet.';return}if(!r.ok)throw 0;rows=await r.json();clock();trail.clearLayers();
+  if(!rows.length){$('seen').textContent='No check-ins yet.';return}
+  L.polyline(rows.map(x=>[x.lat,x.lon]),{pane:'live',color:'#172d4f',weight:3,dashArray:'2 7',interactive:false}).addTo(trail);
+  rows.forEach((x,i)=>{const z=i===rows.length-1;L.marker([x.lat,x.lon],{pane:'live',title:z?'Last check-in':'Check-in',icon:L.divIcon({className:'',html:z?'<div class="seen">★</div>':'<div class="ckdot"></div>',iconSize:z?[32,32]:[16,16],iconAnchor:z?[16,16]:[8,8]})}).bindPopup(`<b>${esc(fmt(x.created_at))}</b> (${esc(ago(x.created_at))})<br>${esc(desc(x.lon,x.lat,x.created_at))}${x.note?'<br>“'+esc(x.note)+'”':''}`).addTo(trail)});
+  const l=rows[rows.length-1];$('seen').innerHTML=`Last check-in: <b>${esc(fmt(l.created_at))}</b> (${esc(ago(l.created_at))}), ${esc(desc(l.lon,l.lat,l.created_at))}${l.note?': “'+esc(l.note)+'”':''}`;
+ }catch(e){$('seen').textContent='Couldn\u2019t load check-ins right now.'}}
+load();setInterval(load,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+const form=$('ckform'),msg=$('ck-msg'),cw=$('ck-codewrap'),ci=$('ck-code'),send=$('ck-send'),bC=$('b-check');
+const getC=()=>{try{return localStorage.getItem('avb-code')||''}catch(e){return''}},setC=v=>{try{v?localStorage.setItem('avb-code',v):localStorage.removeItem('avb-code')}catch(e){}};
+const say=(t,bad)=>{msg.textContent=t;msg.className=bad?'err':''};
+bC.hidden=!getC();bC.onclick=()=>{form.hidden=false;cw.hidden=!!getC();say('');$('ck-note').focus()};$('ck-cancel').onclick=()=>form.hidden=true;
+const setup=()=>{if(location.hash==='#setup'){bC.hidden=false;bC.click();say('Set up this phone: enter the check-in code, then tap Send check-in.')}};setup();addEventListener('hashchange',setup);
+form.addEventListener('submit',e=>{e.preventDefault();const code=(getC()||ci.value).trim().toUpperCase();
+ if(!code){cw.hidden=false;say('Enter the check-in code first.',1);ci.focus();return}
+ if(!navigator.geolocation)return say('This browser can\u2019t share its location.',1);
+ send.disabled=true;say('Getting your location…');
+ navigator.geolocation.getCurrentPosition(async p=>{say('Sending…');
+  try{const r=await rpc('avb_checkin',{p_code:code,p_lat:p.coords.latitude,p_lon:p.coords.longitude,p_note:$('ck-note').value}),j=await r.json().catch(()=>({}));
+   if(!r.ok){const m=String(j.message||'');if(/bad code/.test(m)){setC('');cw.hidden=false;ci.value='';throw Error('That code didn\u2019t work. Check it and try again.')}
+    if(/wait a minute/.test(m))throw Error('Already checked in a moment ago. Try again in a minute.');if(/outside/.test(m))throw Error('That location is outside the trip area.');throw Error('Check-in failed. Try again in a moment.')}
+   setC(code);cw.hidden=true;bC.hidden=false;if(location.hash==='#setup')history.replaceState(null,'',location.pathname);$('ck-note').value='';
+   say(Date.now()<GOd?'This phone is set up. Check-ins show on the map starting Saturday.':'Checked in at '+fmt(j)+'. Thanks!');await load();setTimeout(()=>form.hidden=true,5000);
+  }catch(x){say(x instanceof TypeError?'No connection. Try again when you have signal.':x.message,1)}finally{send.disabled=false}
+ },e=>{send.disabled=false;say(e.code===1?'Location is blocked for this site. Allow it in your browser\u2019s settings, then try again.':'Couldn\u2019t get a location fix. Try again in a moment.',1)},{enableHighAccuracy:true,timeout:30000,maximumAge:60000})});
+}
+}
+</script>
+</body>
+</html>
