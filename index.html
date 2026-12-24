@@ -67,6 +67,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .seen{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);border:2px solid var(--ink);font-size:15px}
 .ckdot{width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
 section{padding:40px 0}
+#road{margin-top:14px;padding:14px 16px;background:var(--card);border:2px solid var(--ink);border-radius:6px}
+#road h2{font-size:30px;margin-bottom:4px}#road .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:14px;color:var(--mute)}
+#road .rds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0 4px}
+#road .rd{border:1px solid var(--rule);border-radius:6px;padding:10px 12px}#road .rd.pick{border:2px solid var(--teal)}
+#road .rd b{display:block;font:30px/1.1 "League Gothic",sans-serif}#road .rd span{font-size:14.5px}
+#road ul{margin:8px 0 0;padding-left:18px;font-size:15px}#road .bad{color:var(--red);font-weight:600}#road .src{margin-top:8px;font-size:13.5px;color:var(--mute)}
 .lead{max-width:68ch;margin-bottom:18px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 24px;margin:20px 0 0}
 .figs b{display:block;font:44px/1 "League Gothic",sans-serif}
@@ -113,6 +119,7 @@ footer{padding:26px 0 46px;color:var(--mute);font-size:14px;border-top:1px solid
  <button id="b-me" class="tb" aria-pressed="false">Show where I am</button>
  <span id="seen" aria-live="polite">Loading check-ins…</span>
 </div>
+<div class="wrap"><section id="road" aria-live="polite" hidden></section></div>
 <form id="ckform" class="wrap ckf" hidden>
  <label for="ck-note">Note, optional</label>
  <input id="ck-note" maxlength="140" placeholder="Coffee in Berea, all good" autocomplete="off">
@@ -184,10 +191,11 @@ footer{padding:26px 0 46px;color:var(--mute);font-size:14px;border-top:1px solid
  </div>
 </section>
 
-<footer><div class="wrap">Planned December 23, 2026. Forecasts: National Weather Service. Route: OpenStreetMap data via OSRM, adjusted for normal traffic. Gorge conditions: NCDOT reports through summer 2026, the latest found. Map: AWS Terrain Tiles, Natural Earth and US Census outlines; poster art made for this trip.</div></footer>
+<footer><div class="wrap">Planned December 23, 2026. Forecasts: National Weather Service. Live traffic: TomTom and TDOT. Route: OpenStreetMap data via OSRM, adjusted for normal traffic. Gorge conditions: NCDOT reports through summer 2026, the latest found. Map: AWS Terrain Tiles, Natural Earth and US Census outlines; poster art made for this trip.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="data.js"></script>
+<script src="traffic-key.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),T=window.TRIP;
@@ -321,13 +329,87 @@ function clock(){const now=Date.now(),c=$('clock'),set=(a,b)=>c.innerHTML=a+`<sm
  if(now<GO0&&!out.length)return set(`${esc(dur(GO0-now))} until the birthday trip`,'Leaving Louisville Saturday, December 26 at 9:00 AM.');
  leg(out,G26.go,GO0,0,'On the way to Asheville','arrival',isA)}
 clock();setInterval(clock,30000);
+/* live traffic and route advice: refreshes on every visit, on every new check-in, and every 5 minutes while open */
+const PINS={a:[[37.79979,-84.32447],[37.79928,-84.32414]],b:[[36.86168,-84.14997],[36.86163,-84.14975]],c:[[35.98242,-83.6144],[35.98302,-83.61422]],d40:[[35.92073,-83.18863],[35.92078,-83.18836]],d81:[[36.38163,-82.66564],[36.38193,-82.6661]],e26:[[36.35143,-82.39072],[36.35141,-82.39016]],f26:[[36.12176,-82.44701],[36.12177,-82.44675]]};
+const ROADS={i26:{L:G26,name:'I-81 and I-26',short:'I-26',pins:['a','b','c','d81','e26','f26']},i40:{L:G40,name:'I-40 through the gorge',short:'I-40',pins:['a','b','c','d40']}};
+const SPLIT=272,LOU=[38.295,-85.5442];
+const segD=(p,a,b)=>{const k=Math.cos(p[1]*Math.PI/180),x=(b[0]-a[0])*k,y=b[1]-a[1],u=(p[0]-a[0])*k,v=p[1]-a[1],t=Math.max(0,Math.min(1,(u*x+v*y)/(x*x+y*y||1)));return Math.hypot(u-t*x,v-t*y)*69.1};
+const lineD=(L,p)=>{let d=1e9,i=0;for(let k=1;k<L.c.length;k++){const x=segD(p,L.c[k-1],L.c[k]);if(x<d){d=x;i=k}}return{off:d,mi:L.mileAt(i)}};
+// where the drive stands: direction, starting point, and which roads are still a choice
+function drive(){const now=Date.now(),t=r=>+new Date(r.created_at),out=rows.filter(r=>t(r)>=GOd&&t(r)<HOd),back=rows.filter(r=>t(r)>=HOd);
+ if(now>HO0+864e5||back.some(r=>atHome(r.lon,r.lat)))return null;
+ const home=now>=HOd||out.some(r=>inAvl(r.lon,r.lat)),R=home?back:out,last=R[R.length-1],T0=home?HO0:GO0;
+ const st={home,last,ids:['i26','i40'],from:null,at:last?last.created_at:null,plan:!last&&now<T0-36e5?T0:0};
+ if(last&&!inAvl(last.lon,last.lat)&&!atHome(last.lon,last.lat)){st.from=[last.lon,last.lat];
+  const w=where(last.lon,last.lat,home);st.off=w.off;if(w.off<=15){st.mi=w.mi;if(home||w.mi>SPLIT+2)st.ids=[w.L===G26?'i26':'i40']}}
+ return st}
+async function timeRoad(id,st){const R=ROADS[id],on=st.mi!=null,ahead=m=>!on||(st.home?m<st.mi-4:m>st.mi+4);
+ let head='',a=st.from?[st.from[1],st.from[0]]:st.home?[AVL[1],AVL[0]]:LOU;
+ if(on){const n=R.L.c.reduce((b,c,i)=>hv(c,st.from)<hv(R.L.c[b],st.from)?i:b,0),j=Math.max(0,Math.min(R.L.c.length-1,n+(st.home?-1:1))),p=R.L.c[n],q=R.L.c[j];
+  if(j!==n){a=[p[1],p[0]];head='&vehicleHeading='+(Math.round(Math.atan2((q[0]-p[0])*Math.cos(p[1]*Math.PI/180),q[1]-p[1])*180/Math.PI)+360)%360}}
+ let mid=R.pins.map(k=>PINS[k][st.home?1:0]).filter(p=>ahead(onLeg(R.L,p[1],p[0]).mi));if(st.home)mid.reverse();
+ const pts=[a,...mid,st.home?LOU:[AVL[1],AVL[0]]].map(p=>p.map(x=>x.toFixed(5)).join(',')).join(':');
+ const r=await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${pts}/json?key=${encodeURIComponent(window.TT_KEY)}&traffic=true&travelMode=car&routeType=fastest&routeRepresentation=summaryOnly&computeTravelTimeFor=all${head}${st.plan?'&departAt='+new Date(st.plan).toISOString().slice(0,19)+'Z':''}`);
+ if(!r.ok)throw Error(r.status);const s=(await r.json()).routes[0].summary,mi=s.lengthInMeters/1609.34;
+ const want=on?(st.home?st.mi:R.L.t-st.mi):st.from?null:R.L.t;
+ return{id,min:s.travelTimeInSeconds/60,delay:Math.max(0,(s.trafficDelayInSeconds||0)/60),mi,blocked:want!=null&&mi>want+15}}
+// crash, closure and jam reports ahead on the roads still in play
+const DIR={go:{40:'E',75:'S',81:'N',26:'E',64:'E'},home:{40:'W',75:'N',81:'S',26:'W',64:'W'}};
+const place=(st,p)=>{let b=null;for(const id of st.ids){const x=lineD(ROADS[id].L,p);if(x.off<.4&&(!b||x.off<b.off))b={...x,id}}
+ if(!b||st.mi!=null&&(st.home?b.mi>st.mi+2:b.mi<st.mi-2))return null;const near=PL.reduce((m,q)=>hv([q[2],q[1]],p)<hv([m[2],m[1]],p)?q:m,PL[0]);return{...b,near:near[0]}};
+const PL=[['Lexington',38.04,-84.45],['Richmond, KY',37.75,-84.29],['Berea',37.57,-84.31],['London, KY',37.13,-84.10],['Corbin',36.95,-84.12],['Jellico',36.59,-84.13],['Knoxville',35.98,-83.95],['Strawberry Plains',36.0,-83.70],['Dandridge',36.02,-83.42],['Newport',35.96,-83.19],['the gorge',35.80,-83.10],['Waynesville',35.55,-82.95],['Canton',35.54,-82.84],['Morristown',36.17,-83.25],['Greeneville',36.27,-82.95],['Kingsport',36.47,-82.55],['Johnson City',36.32,-82.38],['Erwin',36.14,-82.42],['Sams Gap',35.95,-82.56],['Mars Hill',35.83,-82.55],['Asheville',35.60,-82.55]];
+async function tnReports(st){const q=new URLSearchParams({where:'ROAD_TYPE=3',geometry:'-84.3,35.6,-82.2,36.7',geometryType:'esriGeometryEnvelope',inSR:4326,outSR:4326,spatialRel:'esriSpatialRelIntersects',outFields:'TYPE,SUBTYPE,STREET,PUBLISH_DATETIME',returnGeometry:true,f:'json'});
+ const r=await fetch('https://spatial.tdot.tn.gov/ArcGIS/rest/services/WAZE/Waze_Smartway/MapServer/0/query?'+q);if(!r.ok)throw Error(r.status);const j=await r.json();if(!Array.isArray(j.features))throw Error('feed');
+ return j.features.map(f=>{const a=f.attributes,age=Date.now()-a.PUBLISH_DATETIME,sub=a.SUBTYPE||'',m=/^I-(\d+)\s+([NSEW])\b/.exec(a.STREET||'');
+  const kind=a.TYPE==='ROAD_CLOSED'?['Road closed',4]:a.TYPE==='ACCIDENT'?['Crash',3]:a.TYPE==='JAM'?[/STAND/.test(sub)?'Stopped traffic':/HEAVY/.test(sub)?'Heavy traffic':'',2]:/ICE|SNOW|FLOOD/.test(sub)?[/FLOOD/.test(sub)?'Water on the road':'Ice or snow',3]:/FOG/.test(sub)?['Fog',1]:/ON_ROAD_(OBJECT|CAR|TRAFFIC|LANE)/.test(sub)?[/CAR/.test(sub)?'Stopped car in the road':/LANE/.test(sub)?'Lane closed':/OBJECT/.test(sub)?'Object in the road':'Signal out',1]:['',0];
+  if(!kind[0]||age>(kind[1]===4?432e5:72e5)||m&&DIR[st.home?'home':'go'][m[1]]&&DIR[st.home?'home':'go'][m[1]]!==m[2])return null;
+  const p=place(st,[f.geometry.x,f.geometry.y]);return p&&{...p,what:kind[0],sev:kind[1],road:m?'I-'+m[1]:'',t:a.PUBLISH_DATETIME}}).filter(Boolean)}
+async function ttReports(st){const fields='{incidents{type,geometry{type,coordinates},properties{iconCategory,magnitudeOfDelay,delay,roadNumbers,startTime}}}';
+ const r=await fetch(`https://api.tomtom.com/traffic/services/5/incidentDetails?key=${encodeURIComponent(window.TT_KEY)}&bbox=-83.2,35.5,-82.4,36.55&fields=${encodeURIComponent(fields)}&language=en-US&timeValidityFilter=present`);if(!r.ok)throw Error(r.status);
+ return((await r.json()).incidents||[]).map(f=>{const a=f.properties,g=f.geometry.coordinates,c=f.geometry.type==='Point'?g:g[g.length>>1],k={1:['Crash',3],5:['Ice',3],8:['Road closed',4],11:['Flooding',3],14:['Broken-down vehicle',1]}[a.iconCategory]||(a.iconCategory===6&&a.magnitudeOfDelay>=2?['Heavy traffic',2]:null);
+  if(!k||!(a.roadNumbers||[]).some(n=>/^I-?\s?(40|26|81)\b/.test(n)))return null;const p=place(st,c);return p&&{...p,what:k[0],sev:k[1],delay:a.delay?Math.round(a.delay/60):0,road:'',t:a.startTime?+new Date(a.startTime):0}}).filter(Boolean)}
+// advice: keep the planned road unless the other one is clearly the better choice
+function advise(st,res,reps){const plan=st.home?'i40':'i26',m=x=>dur(x*6e4),by=Object.fromEntries(res.map(r=>[r.id,r])),closed=id=>by[id]?by[id].blocked:reps.some(r=>r.id===id&&r.sev===4&&r.mi>SPLIT),busy=id=>reps.some(r=>r.id===id&&r.sev>1&&r.mi>SPLIT); // a drive time that gets through outranks a closure report, which may be a ramp or the other direction
+ if(st.ids.length===1){const r=by[st.ids[0]],bad=!r&&reps.some(x=>x.sev===4);
+  if(r?.blocked||bad)return{h:'Possible closure ahead',p:'Have a passenger check the state road map below before going further.',bad:1};
+  if(!r)return{h:'Keep going as planned',p:reps.length?'See the reports ahead.':'Live drive times aren\u2019t available right now.'};
+  return r.delay>=10?{h:`About ${m(r.delay)} of delay ahead`,p:'Stay on this road unless the state road map shows a closure.'}:{h:'Clear ahead',p:'No big delays on the way right now.'}}
+ const a=by[plan],o=by[plan==='i26'?'i40':'i26'],alt=plan==='i26'?'i40':'i26',P=ROADS[plan].short,O=ROADS[alt].short;
+ if(closed(plan)&&closed(alt))return{h:'Both roads may be blocked',p:'Check the state road maps before leaving or at the next stop.',bad:1};
+ if(closed(plan))return{h:`Take ${O}`,p:`${P} looks closed or blocked.`,pick:alt,bad:1};
+ if(closed(alt))return{h:`Take ${P}`,p:`${O} looks closed or blocked.`,pick:plan};
+ if(!a||!o)return{h:`Plan on ${P}`,p:st.home?'The morning is usually quieter in the gorge. Check DriveNC before leaving.':'It avoids the one-lane gorge on a busy Saturday. Check both roads at lunch.',pick:plan};
+ const gap=a.min-o.min;
+ if(!st.home){
+  if(gap>50)return{h:'Consider I-40',p:`I-26 is running slow. I-40 through the gorge is about ${m(gap)} faster right now.`,pick:alt};
+  if(gap<=0)return{h:'Take I-26',p:`It\u2019s ${gap<-4?'about '+m(-gap)+' faster than':'as fast as'} I-40 right now, and it avoids the one-lane gorge.`,pick:plan};
+  return{h:'Take I-26',p:`I-40 is about ${m(gap)} faster right now${o.delay>=10?`, even with ${m(o.delay)} of delay`:''}, but the gorge can back up quickly. ${gap>=25&&o.delay<10&&!st.plan&&!busy('i40')?'If one lane doesn\u2019t bother you, I-40 is a fair choice.':'I-26 is the safer bet.'}`,pick:plan}}
+ if(gap>=0)return{h:'Take I-26',p:`The gorge is slow. I-26 is ${gap>4?'about '+m(gap)+' faster':'just as fast'} right now.`,pick:alt};
+ return{h:'Take I-40',p:`It\u2019s about ${m(-gap)} faster than I-26 right now${a.delay>=10?`, even with ${m(a.delay)} of delay`:''}.`,pick:plan}}
+let roadAt=0,roadKey='',roadRun=0;
+async function traffic(){const st=drive(),el=$('road');if(!st){el.hidden=true;return}
+ const key=(st.home?'h':'g')+(st.at||'')+(st.plan||'');if(key===roadKey&&Date.now()-roadAt<27e4)return;
+ roadKey=key;roadAt=Date.now();const run=++roadRun,on=!!window.TT_KEY,ok=p=>p.then(v=>({v}),()=>({fail:1}));
+ if(el.hidden){el.hidden=false;el.innerHTML='<div class="hd">Checking the roads…</div>'}
+ const [tn,tt,...rt]=await Promise.all([ok(tnReports(st)),on?ok(ttReports(st)):{off:1},...(on?st.ids.map(id=>ok(timeRoad(id,st))):[])]);
+ if(run!==roadRun)return;
+ const res=rt.filter(x=>x.v).map(x=>x.v),seen=[],reps=[...(tn.v||[]),...(tt.v||[])].sort((a,b)=>b.sev-a.sev||(b.t||0)-(a.t||0)).filter(x=>!seen.some(y=>y.what===x.what&&y.id===x.id&&Math.abs(y.mi-x.mi)<3)&&seen.push(x)),A=advise(st,res,reps);
+ if(st.plan)A.p=A.p.replace(' right now','');
+ const from=st.from?`From the ${fmt(st.at)} check-in`:st.home?'From Asheville':'From Louisville',when=st.plan?`, forecast for a ${fmt(st.plan)} start`:'';
+ const cards=st.ids.map(id=>res.find(r=>r.id===id)).filter(Boolean).map(r=>`<div class="rd${A.pick===r.id?' pick':''}"><b>${r.blocked?'Possible closure':esc(dur(r.min*6e4))}</b><span>${st.mi!=null&&st.home&&st.mi<=SPLIT?'I-75 and I-64':ROADS[r.id].name}${r.blocked?'':`, ${Math.round(r.mi)} mi<br>${r.delay>=5?`<span class="bad">${esc(dur(r.delay*6e4))} of traffic delay</span>`:'No major delay'}`}</span></div>`).join('');
+ const miss=[tn.fail&&'Tennessee reports',tt.fail&&'North Carolina reports',on&&res.length<st.ids.length&&'drive times'].filter(Boolean);
+ el.innerHTML=`<div class="hd"><span>${st.ids.length>1?'Route advice':'Road ahead'}</span><span>Updated ${esc(fmt(Date.now()))}</span></div><h2${A.bad?' class="bad"':''}>${esc(A.h)}</h2><p>${esc(A.p)}</p>${cards?`<div class="rds">${cards}</div><div class="hd">${esc(from+when)}. Driving time only, no stops.</div>`:''}
+ ${reps.length?`<ul>${reps.slice(0,5).map(x=>`<li><b>${esc(x.what)}</b>${x.road?' on '+x.road:' on '+(x.mi>SPLIT?ROADS[x.id].short+' route':'the route')} near ${esc(x.near)}${x.delay?`, about ${x.delay} min of delay`:''}${x.t?` (${esc(ago(x.t))})`:''}</li>`).join('')}</ul>`:tn.v?`<p style="margin-top:8px">No ${tt.v?'':'Tennessee '}crash or jam reports ${st.last?'ahead ':''}on the route right now.</p>`:''}
+ ${miss.length?`<p class="bad" style="margin-top:8px">Couldn\u2019t load ${esc(miss.length>2?miss.slice(0,-1).join(', ')+' or '+miss[miss.length-1]:miss.join(' or '))}. Check the maps below.</p>`:''}
+ <div class="src">${on?'Drive times: TomTom. ':'Live drive times aren\u2019t on yet, and North Carolina isn\u2019t covered here. '}Tennessee reports: Waze users, through TDOT. Confirm: <a href="https://drivenc.gov/">DriveNC</a>, <a href="https://smartway.tn.gov/">SmartWay</a>, <a href="https://goky.ky.gov/">GoKY</a>. Passenger checks, driver drives.</div>`;}
+setInterval(()=>{if(!document.hidden)traffic()},300000);
 const trail=L.layerGroup().addTo(map);
-async function load(){try{const r=await rpc('avb_trail',{});if(r.status===404){$('seen').textContent='Check-ins aren\u2019t turned on yet.';return}if(!r.ok)throw 0;rows=await r.json();clock();trail.clearLayers();
+async function load(){try{const r=await rpc('avb_trail',{});if(r.status===404){$('seen').textContent='Check-ins aren\u2019t turned on yet.';return}if(!r.ok)throw 0;rows=await r.json();clock();traffic();trail.clearLayers();
   if(!rows.length){$('seen').textContent='No check-ins yet.';return}
   L.polyline(rows.map(x=>[x.lat,x.lon]),{pane:'live',color:'#172d4f',weight:3,dashArray:'2 7',interactive:false}).addTo(trail);
   rows.forEach((x,i)=>{const z=i===rows.length-1;L.marker([x.lat,x.lon],{pane:'live',title:z?'Last check-in':'Check-in',icon:L.divIcon({className:'',html:z?'<div class="seen">★</div>':'<div class="ckdot"></div>',iconSize:z?[32,32]:[16,16],iconAnchor:z?[16,16]:[8,8]})}).bindPopup(`<b>${esc(fmt(x.created_at))}</b> (${esc(ago(x.created_at))})<br>${esc(desc(x.lon,x.lat,x.created_at))}${x.note?'<br>“'+esc(x.note)+'”':''}`).addTo(trail)});
   const l=rows[rows.length-1];$('seen').innerHTML=`Last check-in: <b>${esc(fmt(l.created_at))}</b> (${esc(ago(l.created_at))}), ${esc(desc(l.lon,l.lat,l.created_at))}${l.note?': “'+esc(l.note)+'”':''}`;
- }catch(e){$('seen').textContent='Couldn\u2019t load check-ins right now.'}}
+ }catch(e){$('seen').textContent='Couldn\u2019t load check-ins right now.';traffic()}}
 load();setInterval(load,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 const form=$('ckform'),msg=$('ck-msg'),cw=$('ck-codewrap'),ci=$('ck-code'),send=$('ck-send'),bC=$('b-check');
 const getC=()=>{try{return localStorage.getItem('avb-code')||''}catch(e){return''}},setC=v=>{try{v?localStorage.setItem('avb-code',v):localStorage.removeItem('avb-code')}catch(e){}};
@@ -343,7 +425,7 @@ form.addEventListener('submit',e=>{e.preventDefault();const code=(getC()||ci.val
    if(!r.ok){const m=String(j.message||'');if(/bad code/.test(m)){setC('');cw.hidden=false;ci.value='';throw Error('That code didn\u2019t work. Check it and try again.')}
     if(/wait a minute/.test(m))throw Error('Already checked in a moment ago. Try again in a minute.');if(/outside/.test(m))throw Error('That location is outside the trip area.');throw Error('Check-in failed. Try again in a moment.')}
    setC(code);cw.hidden=true;bC.hidden=false;if(location.hash==='#setup')history.replaceState(null,'',location.pathname);$('ck-note').value='';
-   say(Date.now()<GOd?'This phone is set up. Check-ins show on the map starting Saturday.':'Checked in at '+fmt(j)+'. Thanks!');await load();setTimeout(()=>form.hidden=true,5000);
+   say(Date.now()<GOd?'This phone is set up. Check-ins show on the map starting Saturday.':'Checked in at '+fmt(j)+'. Thanks! Checking the roads ahead.');await load();setTimeout(()=>form.hidden=true,5000);
   }catch(x){say(x instanceof TypeError?'No connection. Try again when you have signal.':x.message,1)}finally{send.disabled=false}
  },e=>{send.disabled=false;say(e.code===1?'Location is blocked for this site. Allow it in your browser\u2019s settings, then try again.':'Couldn\u2019t get a location fix. Try again in a moment.',1)},{enableHighAccuracy:true,timeout:30000,maximumAge:60000})});
 }
